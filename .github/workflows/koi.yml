@@ -1,0 +1,89 @@
+name: koi
+
+on:
+  schedule:
+    # Every 10 minutes (UTC; offset from :00 because GitHub delays top-of-hour runs). Public repo, so
+    # Actions minutes are free. quiet_hours in the config can pause it at night ([0, 0] = never).
+    # In a private repo (2,000 free minutes a month), use these three lines instead and set
+    # "run_every_min": 30 in the config, about 1,200 minutes a month:
+    #   - cron: "34 0 * * *"         # 06:04 local
+    #   - cron: "4,34 1-18 * * *"    # 06:34 ... 00:04 local
+    #   - cron: "4 19 * * *"         # 00:34 local
+    - cron: "4-54/10 * * * *"
+  workflow_dispatch:
+    inputs:
+      roll_call:
+        description: Send the list of watched places to Telegram instead of checking
+        type: boolean
+        default: false
+      test_alert:
+        description: Send a made-up test alert to Telegram to see how alerts look (no real job)
+        type: boolean
+        default: false
+      health_check:
+        description: Check every site now and send a health report to Telegram (sends no alerts)
+        type: boolean
+        default: false
+      webhook:
+        description: Instant Telegram buttons (on/off; leave empty for a normal run)
+        type: choice
+        options: ["", "on", "off"]
+        default: ""
+      try_windows:
+        description: Test candidate windows kept in the database (results go to the database)
+        type: boolean
+        default: false
+      knock:
+        description: Diagnose one window by name (status codes go to the database)
+        type: string
+        default: ""
+
+permissions:
+  contents: write      # needed to commit seen.json and health.json back
+
+concurrency:
+  group: koi
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main   # always the latest code and memory, even on re-runs
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Check sites and send pings
+        env:
+          KOI_CONFIG: ${{ secrets.KOI_CONFIG }}
+          KOI_DB_URL: ${{ secrets.KOI_DB_URL }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+          WHATSAPP_PHONE: ${{ secrets.WHATSAPP_PHONE }}
+          WHATSAPP_APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
+        run: python koi.py ${{ inputs.roll_call && '--roll-call' || '' }} ${{ inputs.test_alert && '--test-alert' || '' }} ${{ inputs.knock && format('--knock {0}', inputs.knock) || '' }} ${{ inputs.health_check && '--health-check' || '' }} ${{ inputs.try_windows && '--try-windows' || '' }} ${{ inputs.webhook && format('--webhook {0}', inputs.webhook) || '' }}
+
+      - name: Save state
+        if: ${{ !cancelled() }}   # keep its health notes even when every window failed
+        run: |
+          git config user.name "koi"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add seen.json health.json
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: update state [skip ci]"
+          # main may have moved during this run: rebase and retry
+          for i in 1 2 3; do
+            git pull --rebase -q origin main && git push -q origin main && exit 0
+            sleep 5
+          done
+          exit 1

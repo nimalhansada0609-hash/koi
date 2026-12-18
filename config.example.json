@@ -1,0 +1,80 @@
+{
+  "sources": {
+    "feed_a": {
+      "type": "rss",
+      "label": "Some feed",
+      "url": "https://example.com/feed.xml",
+      "field_labels": {
+        "org": "Org",
+        "place": "Place",
+        "kind": "Kind"
+      },
+      "extra_labels": [
+        "Description"
+      ]
+    },
+    "feed_b": {
+      "type": "rss",
+      "label": "A feed whose titles read 'Org: Title'",
+      "url": "https://example.com/feed2.xml",
+      "title_org_sep": ": ",
+      "place_tag": "region",
+      "kind_tag": "type",
+      "every_min": 180
+    },
+    "page_a": {
+      "type": "table",
+      "label": "Some page",
+      "url": "https://example.org/list",
+      "enabled": false,
+      "onclick_fn": "openItem",
+      "id_prefix": "example-org",
+      "link_template": "https://example.org/item?rid={rid}&ac={ac}&jc={jc}&ec={ec}"
+    },
+    "page_b": {
+      "type": "links",
+      "label": "Another page",
+      "url": "https://example.net/news",
+      "pattern": "/news/\\d+/",
+      "title_from": "slug",
+      "every_min": 60
+    },
+    "page_c": {
+      "type": "jsonld",
+      "label": "A page with JSON-LD",
+      "url": "https://example.org/updates"
+    },
+    "api_a": {
+      "type": "json",
+      "label": "A site with a JSON feed",
+      "board": true,
+      "url": "https://example.com/api/items",
+      "items": "items",
+      "title": "title",
+      "id": "id",
+      "link": "url",
+      "place_field": "location",
+      "published": "posted_at",
+      "org_field": "company.name",
+      "closing_field": "expires_at"
+    }
+  },
+  "title_include": [
+    "release",
+    "announcement",
+    "update + security"
+  ],
+  "title_exclude": [
+    "sponsored"
+  ],
+  "body_exclude": [
+    "advertisement"
+  ],
+  "tech_keywords": [
+    "python",
+    "rust"
+  ],
+  "allowed_locations": [],
+  "max_age_days": 14,
+  "run_every_min": 10
+}
