@@ -26,6 +26,8 @@ after `summary_hour` local time (default 8).
 """
 
 import argparse
+import base64
+import gzip
 import hashlib
 import html
 import json
@@ -64,7 +66,12 @@ def load_json(path, default):
 
 
 def load_config():
-    raw = os.getenv("KOI_CONFIG")
+    raw = (os.getenv("KOI_CONFIG") or "").strip()
+    if raw.startswith("gz:"):   # compressed config (gzip + base64), so a big config fits in a 48 KB secret
+        try:
+            raw = gzip.decompress(base64.b64decode(raw[3:])).decode("utf-8")
+        except (ValueError, OSError) as exc:
+            sys.exit(f"KOI_CONFIG could not be unpacked ({type(exc).__name__})")
     if raw:
         try:
             return json.loads(raw)
@@ -260,6 +267,8 @@ def read_rss(name, src, get):
         if entry.get("published_parsed"):
             published = datetime.fromtimestamp(time.mktime(entry.published_parsed), tz=timezone.utc)
         title = html.unescape(entry.get("title", "")).strip()
+        if src.get("title_strip"):   # e.g. "^\\([^)]*\\)\\s*" drops a "(LKA-Colombo) " prefix
+            title = re.sub(src["title_strip"], "", title, flags=re.I).strip()
         title_org = ""
         sep = src.get("title_org_sep")   # feeds whose titles read "Org: Title" (We Work Remotely uses ": ")
         if sep and sep in title:
