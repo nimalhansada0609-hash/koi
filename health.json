@@ -8,11 +8,11 @@
    "sent": 3
   },
   "2026-12-19": {
-   "checks": 7044,
-   "errors": 74,
-   "new": 43,
-   "runs": 68,
-   "sent": 1
+   "checks": 7151,
+   "errors": 75,
+   "new": 45,
+   "runs": 69,
+   "sent": 2
   }
  },
  "db": "no url",
@@ -175,7 +175,7 @@
    "ok": "2026-12-19"
   },
   "42f2f84ff97855f399f6": {
-   "f": 14,
+   "f": 15,
    "since": "Fri 18 Dec, 09:11 PM",
    "w": 1,
    "why": "empty page"
@@ -389,10 +389,7 @@
    "ok": "2026-12-19"
   },
   "9776bd9203917f0cc78e": {
-   "f": 1,
-   "ok": "2026-12-19",
-   "since": "Sat 19 Dec, 08:41 AM",
-   "why": "HTTPError 503"
+   "ok": "2026-12-19"
   },
   "9c5a8dbb6a042a5bb017": {
    "ok": "2026-12-19"
@@ -485,7 +482,7 @@
    "why": "empty page"
   },
   "b5fe7914734456b24579": {
-   "f": 13,
+   "f": 14,
    "since": "Fri 18 Dec, 10:11 PM",
    "w": 1,
    "why": "empty page"
@@ -516,7 +513,7 @@
    "why": "empty page"
   },
   "be0dd9d4fb84fade1d70": {
-   "f": 13,
+   "f": 14,
    "since": "Fri 18 Dec, 10:11 PM",
    "w": 1,
    "why": "empty page"
@@ -570,7 +567,10 @@
    "ok": "2026-12-19"
   },
   "d0b4d2b2c8197b66ba96": {
-   "ok": "2026-12-19"
+   "f": 1,
+   "ok": "2026-12-19",
+   "since": "Sat 19 Dec, 09:11 AM",
+   "why": "HTTPError 429"
   },
   "d18a98de73594c432b00": {
    "ok": "2026-12-19"
