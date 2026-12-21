@@ -15,10 +15,10 @@
    "sent": 5
   },
   "2026-12-21": {
-   "checks": 10985,
-   "errors": 99,
-   "new": 456,
-   "runs": 106,
+   "checks": 11079,
+   "errors": 100,
+   "new": 462,
+   "runs": 107,
    "sent": 3
   }
  },
@@ -112,7 +112,7 @@
    "ok": "2026-12-21"
   },
   "2930b266b5ae05016a67": {
-   "f": 80,
+   "f": 81,
    "since": "Fri 18 Dec, 08:59 PM",
    "w": 1,
    "why": "empty page"
@@ -644,7 +644,10 @@
    "why": "empty page"
   },
   "ecb7475d987b28bb40b9": {
-   "ok": "2026-12-21"
+   "f": 1,
+   "ok": "2026-12-21",
+   "since": "Mon 21 Dec, 02:51 PM",
+   "why": "ConnectTimeout"
   },
   "ed6e2af8112472c0ce4d": {},
   "edfb81596c2637c50ccb": {
