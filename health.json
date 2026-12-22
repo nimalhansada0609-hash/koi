@@ -15,10 +15,10 @@
    "sent": 5
   },
   "2026-12-23": {
-   "checks": 1149,
-   "errors": 10,
+   "checks": 1256,
+   "errors": 11,
    "new": 15,
-   "runs": 11,
+   "runs": 12,
    "sent": 1
   }
  },
@@ -407,7 +407,10 @@
    "ok": "2026-12-23"
   },
   "9c5a8dbb6a042a5bb017": {
-   "ok": "2026-12-23"
+   "f": 1,
+   "ok": "2026-12-23",
+   "since": "Wed 23 Dec, 01:31 AM",
+   "why": "HTTPError 403"
   },
   "9c78deb2f37ea7054ae7": {
    "ok": "2026-12-23"
@@ -649,7 +652,7 @@
    "why": "empty page"
   },
   "eb430dc4bfa52aca8028": {
-   "f": 110,
+   "f": 111,
    "since": "Fri 18 Dec, 09:31 PM",
    "w": 1,
    "why": "empty page"
