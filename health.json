@@ -15,10 +15,10 @@
    "sent": 5
   },
   "2027-01-02": {
-   "checks": 14914,
-   "errors": 670,
+   "checks": 15021,
+   "errors": 672,
    "new": 40,
-   "runs": 144,
+   "runs": 145,
    "sent": 0
   }
  },
@@ -196,7 +196,7 @@
   },
   "443ae1e6c90b3cb7e989": {},
   "44a3e1b195244d6d39c1": {
-   "f": 2,
+   "f": 3,
    "ok": "2027-01-02",
    "since": "Sat 02 Jan, 07:20 PM",
    "why": "HTTPError 403"
@@ -325,7 +325,10 @@
    "ok": "2027-01-02"
   },
   "75ab14f37b27bb5ec936": {
-   "ok": "2027-01-02"
+   "f": 1,
+   "ok": "2027-01-02",
+   "since": "Sat 02 Jan, 07:31 PM",
+   "why": "ChunkedEncodingError"
   },
   "75abd5629b90d68f01bb": {
    "ok": "2027-01-02"
@@ -651,7 +654,7 @@
    "why": "empty page"
   },
   "eb430dc4bfa52aca8028": {
-   "f": 406,
+   "f": 407,
    "since": "Fri 18 Dec, 09:31 PM",
    "w": 1,
    "why": "empty page"
